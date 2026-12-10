@@ -1,0 +1,26 @@
+﻿node_modules/
+.next/
+out/
+dist/
+coverage/
+.vercel/
+.env*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Local logs
+firebase-debug.log
+
+# Large unrelated installers and archives
+*.apk
+*.exe
+*.zip
+
+# Local environment
+.env.local
+.env.development.local
+.env.production.local
+
+drizzle.config.json

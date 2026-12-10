@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // هر کاربر فقط به داده‌های حساب خودش دسترسی دارد
+    match /users/{uid}/records/{recordId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.rev is int
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() < 950000;
+      allow delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
